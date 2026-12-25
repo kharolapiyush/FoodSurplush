@@ -183,6 +183,8 @@ Other commands:
 | `npm run build` then `npm start` | Production build; the API serves the frontend on port 4000 |
 | `npm run build:demo` | Rebuild the in-browser GitHub Pages demo into `docs/` |
 
+To publish the live demo: in the repository's **Settings → Pages**, choose **Deploy from a branch**, branch `main`, folder `/docs`, and save. The site appears at `https://<user>.github.io/<repo>/` a minute or two later.
+
 To watch the roles connect, open two browser windows (one normal, one private), log in as a donor in one and an NGO in the other, and list some food. It appears on the NGO's dashboard within a few seconds.
 
 ## How the main parts work
