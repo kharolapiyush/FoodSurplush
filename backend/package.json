@@ -1,0 +1,16 @@
+{
+  "name": "foodbridge-backend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "FoodBridge API: listings, verified NGOs, matching, pickup coordination, impact and demand prediction",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "seed": "node src/seed.js",
+    "test": "node --test test/"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}
