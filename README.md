@@ -2,7 +2,30 @@
 
 **Connecting surplus food with people who need it.**
 
-> **Status:** Working prototype. All five core features and the demand-prediction baseline run locally with demo data.
+> Status: working prototype. All five core features, donor-to-NGO pickup requests and the demand-prediction
+> baseline work end to end with demo data. SMS/WhatsApp alerts and a map view are not built yet.
+
+## Live demo
+
+**[kharolapiyush.github.io/FoodBridge](https://kharolapiyush.github.io/FoodBridge/)**: try it with the demo accounts below.
+
+The demo runs the **whole app in your browser**, so no server is needed and nothing you type leaves your device.
+It uses the same API routes, matching, safety checks, forecast and demo data as the Node server, on a real SQLite
+database compiled to WebAssembly ([sql.js](https://github.com/sql-js/sql.js)). Your changes are saved in your
+browser; the **Reset demo data** link in the yellow bar starts again.
+
+Each visitor gets their own copy of the data, so to see the roles connect, act as a donor, log out, and log in as
+an NGO or volunteer in the same browser. To have several people share live data, run the full app locally
+(see [Getting started](#getting-started)).
+
+| Role | Email | Try this |
+| --- | --- | --- |
+| Donor | banquet@foodbridge.test | List food, then **Send request** to a matched NGO |
+| NGO | kitchen@foodbridge.test | Open the 🔔 and **Accept** the waiting request |
+| Volunteer | volunteer@foodbridge.test | **Accept pickup**, then mark it collected and delivered |
+| Admin | admin@foodbridge.test | **Verify** the pending New Hope Foundation |
+
+Password for every demo account: `demo1234`. These are made-up accounts for the demo only.
 
 ## Screenshots
 
@@ -151,7 +174,14 @@ Every demo account uses the password `demo1234`:
 | Volunteer | volunteer@foodbridge.test, neha@foodbridge.test |
 | Admin | admin@foodbridge.test |
 
-Other commands: `npm test` (backend unit tests), `npm run seed` (reset to fresh demo data), `npm run build` then `npm start` (the API serves the built frontend on port 4000).
+Other commands:
+
+| Command | What it does |
+| --- | --- |
+| `npm test` | Backend unit tests (matching, safety flags, forecast) |
+| `npm run seed` | Reset the database to fresh demo data |
+| `npm run build` then `npm start` | Production build; the API serves the frontend on port 4000 |
+| `npm run build:demo` | Rebuild the in-browser GitHub Pages demo into `docs/` |
 
 To watch the roles connect, open two browser windows (one normal, one private), log in as a donor in one and an NGO in the other, and list some food. It appears on the NGO's dashboard within a few seconds.
 
@@ -172,24 +202,29 @@ To watch the roles connect, open two browser windows (one normal, one private), 
 
 ```
 FoodBridge/
-├── backend/
+├── backend/                 # Node.js + Express API
 │   ├── src/
-│   │   ├── server.js      # Express routes
-│   │   ├── db.js          # SQLite schema
-│   │   ├── auth.js        # password hashing, sessions, role checks
-│   │   ├── matching.js    # eligibility rules and match score
-│   │   ├── prediction.js  # forecast, need scores, backtest
-│   │   ├── safety.js      # food-handling flags
-│   │   ├── geo.js         # Dehradun localities, distance, travel time
-│   │   └── seed.js        # demo accounts and synthetic history
-│   └── test/              # unit tests (node --test)
-├── frontend/
+│   │   ├── server.js        # Express app: JSON, static files, error handling
+│   │   ├── routes.js        # every API route (shared with the browser demo)
+│   │   ├── db.js            # SQLite connection (node:sqlite)
+│   │   ├── schema.js        # tables: users, organizations, listings, requests, notifications, ...
+│   │   ├── auth.js          # password hashing, sessions, role checks
+│   │   ├── matching.js      # eligibility rules and match score
+│   │   ├── prediction.js    # forecast, need scores, backtest
+│   │   ├── safety.js        # food-handling flags
+│   │   ├── geo.js           # Dehradun localities, distance, travel time
+│   │   └── seed.js          # demo accounts and synthetic history
+│   └── test/                # unit tests (node --test)
+├── frontend/                # React + Vite web app
 │   └── src/
-│       ├── pages/         # landing, auth, donor/NGO/volunteer/admin dashboards, listing, impact, insights
+│       ├── pages/           # landing, auth, donor/NGO/volunteer/admin dashboards, listing, impact, insights
+│       ├── demo/            # browser stand-ins (SQLite WASM, router) for the GitHub Pages demo
+│       ├── NotificationBell.jsx
 │       ├── components.jsx
 │       └── api.js, auth.jsx, util.js
-├── screenshots/           # README images
-└── package.json           # scripts that run both halves
+├── docs/                    # built live demo served by GitHub Pages
+├── screenshots/             # README images
+└── package.json             # scripts that run both halves
 ```
 
 ## Known limitations
@@ -210,6 +245,7 @@ FoodBridge/
 - [x] Baseline demand prediction with backtesting
 - [ ] Map view and real address geocoding
 - [x] Donor-to-NGO pickup requests with in-app notifications
+- [x] In-browser live demo on GitHub Pages
 - [ ] Partial claims and SMS/WhatsApp/email notifications
 - [ ] Pilot with a real NGO to collect real data, then compare an ML model against the baseline
 

@@ -218,7 +218,7 @@ export function seedIfEmpty() {
 }
 
 // `npm run seed` resets the database to fresh demo data.
-if (import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (globalThis.process?.argv?.[1] && import.meta.url === pathToFileURL(globalThis.process.argv[1]).href) {
   const r = seed();
   console.log(`Database reset: ${r.users} users, ${r.listings} listings. Password for all demo accounts: ${DEMO_PASSWORD}`);
 }

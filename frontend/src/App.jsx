@@ -12,6 +12,28 @@ import Impact from './pages/Impact.jsx';
 import Insights from './pages/Insights.jsx';
 import { Loading } from './components.jsx';
 import NotificationBell from './NotificationBell.jsx';
+function DemoBanner() {
+  if (import.meta.env.VITE_DEMO !== 'true') return null;
+  return (
+    <div className="demo-banner">
+      <span>
+        <strong>Live demo.</strong> Everything runs in your browser and is saved only on this device. Log in with any
+        demo account (password <code>demo1234</code>).
+      </span>
+      <button
+        className="link-btn"
+        onClick={async () => {
+          const { resetDemo } = await import('./demo/backend.js');
+          resetDemo();
+          window.location.hash = '#/';
+          window.location.reload();
+        }}
+      >
+        Reset demo data
+      </button>
+    </div>
+  );
+}
 
 function Dashboard() {
   const { user } = useAuth();
@@ -80,6 +102,7 @@ function Nav() {
 export default function App() {
   return (
     <>
+      <DemoBanner />
       <Nav />
       <main className="container">
         <Routes>
